@@ -1,48 +1,101 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset="utf-8">
-        <!--
-        Customize this policy to fit your own app's needs. For more guidance, please refer to the docs:
-            https://cordova.apache.org/docs/en/latest/
-        Some notes:
-            * https://ssl.gstatic.com is required only on Android and is needed for TalkBack to function properly
-            * Disables use of inline scripts in order to mitigate risk of XSS vulnerabilities. To change this:
-                * Enable inline JS: add 'unsafe-inline' to default-src
-        -->
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
-        <meta name="format-detection" content="telephone=no">
-        <meta name="msapplication-tap-highlight" content="no">
-        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
-        <meta name="color-scheme" content="light dark">
-        <link rel="stylesheet" href="css/index.css">
-	link the js folder to the index.html
-	<script src="js/htmx.min.js"></script>
-        <title>Hello World</title>
+      <meta charset="utf-8">
+      <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+      <meta name="format-detection" content="telephone=no">
+      <meta name="msapplication-tap-highlight" content="no">
+      <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+      <meta name="color-scheme" content="light dark">
+      <link rel="stylesheet" href="css/index.css">
+      <script src="js/index.js" defer></script>
+      <script src="js/htmx.min.js" defer></script>
+      <title>OMAD HUNTER</title>
     </head>
     <body>
-      <section>
-	<h1 id="name">HUNTER, CHRISTERPHER</h1>
-	    <label for="name_to_swap">Enter Name</label>
-	    <input id="name_to_swap" type="text" placeholder="Enter Name" />
-	    <br/>
-	    <label for="color_wheel">Choose Color</label>
-	    <input id="color_wheel" type="color" />
-	    <br/>
-	    <br/>
-	    <br/>
-	    <button id="swap_name">SWAP NAME</button>
-	    <button id="color_name">COLOR NAME</button>
-      </section>
-        <div class="app">
-            <h1>OMAD App</h1>
-            <div id="deviceready" class="blink">
-                <p class="event listening">Connecting to Device</p>
-                <p class="event received">Device is Ready</p>
-            </div>
-	    
-        </div>
-        <script src="cordova.js"></script>
-        <script src="js/index.js"></script>
-    </body>
+      <div id="app">
+	<section id="app__top">
+	  <aside id="app__top__input">
+	    <div id="app__top__input__weight">
+	      <label for="weight">ENTER WEIGHT</label>
+	      <input id="weight" type="number" placeholder="150" min="150" max="250" step="1">
+	    </div>
+	    <div id="app__top__input__submit">
+	      <button	      
+		hx-post="/v1/weight"
+		hx-vals="js:{weight:document.getElementById('weight').value}"
+		hx-trigger="click"
+		hx-target="#app__bottom"
+		hx-swap="none"
+		>SUBMIT
+	      </button>
+	    </div>
+	  </aside>
+	  <aside id="app__top__image">
+	    <figure>
+	      <img id="img" src="/v1/img/headshot" alt="user headshot">
+	    </figure>
+	  </aside>
+	</section>
+	<section id="app__bottom">
+	  <h2>Weight History</h2>
+	  <ul
+	    id="app__bottom__past_weights"
+	    hx-get="/v1/weight"
+	    hx-target="#insert_here"
+	    hx-swap="innerHTML"
+	    >
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 JAN 28</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 02</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	    <li>
+	      <a href"_target"><p class="past_weight" id="insert_here">2025 FEB 03</p></a>
+	    </li>
+	  </ul>	    
+	</section>
+      </div>
+      <script src="cordova.js"></script>
+    </body>    
 </html>
